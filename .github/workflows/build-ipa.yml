@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p Resources/www
-          curl -fsSL "$URL" -o Resources/www/index.html
+          curl -fsSL -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15' "$URL" -o Resources/www/index.html
           head -c 15 Resources/www/index.html | grep -qi '<!doctype html>'
           grep -q 'v76 FLOW+' Resources/www/index.html
           test "$(wc -c < Resources/www/index.html)" -gt 200000
