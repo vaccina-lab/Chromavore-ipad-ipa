@@ -20,10 +20,6 @@ jobs:
           head -c 15 Resources/www/index.html | grep -qi '<!doctype html>'
           grep -q 'v78 FLOW+' Resources/www/index.html
           test "$(wc -c < Resources/www/index.html)" -gt 200000
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Resources/www/index.html
-          git diff --cached --quiet || { git commit -m "Bundle CHROMAVORE v78 HTML [skip ci]"; git push; }
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Render app icon
