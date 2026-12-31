@@ -10,20 +10,20 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Bundle app HTML (v76)
+      - name: Bundle app HTML (v78)
         env:
-          URL: 'https://cdn1.qwenlm.ai/artifacts/d18205e071522604bae7a9c69a48254a/300ffbb3-8b07-5d03-9981-563fce6c5321/d1c2bbd9-14ae-4756-92e3-b02332a60c5c?key=48afadc80ee56b550b043b8faaebb62c.cd135033d276cf7c4d1a9258f3852071987526f900b0ef0f8eec655cafe302db'
+          URL: 'https://cdn1.qwenlm.ai/artifacts/d18205e071522604bae7a9c69a48254a/5cd832f5-9d10-5771-8b87-f3506c5a3ad7/36803ff4-4b1e-4a13-a994-2f0db1842498?key=48afadc80ee56b550b043b8faaebb62c.40df1cf87db4ac423c95f58ff6f2629d532b0fc2f5899de5814ad1516b47481a'
         run: |
           set -euo pipefail
           mkdir -p Resources/www
           curl -fsSL -A 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15' "$URL" -o Resources/www/index.html
           head -c 15 Resources/www/index.html | grep -qi '<!doctype html>'
-          grep -q 'v76 FLOW+' Resources/www/index.html
+          grep -q 'v78 FLOW+' Resources/www/index.html
           test "$(wc -c < Resources/www/index.html)" -gt 200000
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Resources/www/index.html
-          git diff --cached --quiet || { git commit -m "Bundle CHROMAVORE v76 HTML [skip ci]"; git push; }
+          git diff --cached --quiet || { git commit -m "Bundle CHROMAVORE v78 HTML [skip ci]"; git push; }
       - name: Install XcodeGen
         run: brew install xcodegen
       - name: Render app icon
@@ -54,12 +54,13 @@ jobs:
       - name: Attach to Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v76
-          name: CHROMAVORE v76 (unsigned IPA)
+          tag_name: v78
+          name: CHROMAVORE v78 (unsigned IPA)
           body: |
             Unsigned IPA for local signing (Sideloadly / AltStore / TrollStore).
-            WKWebView shell bundling CHROMAVORE v76: camera/mic/Photos permissions, screen-never-sleep,
-            localhost secure context for getUserMedia, native share/save sheet bridge for exports.
+            WKWebView shell bundling CHROMAVORE v78: camera/mic/Photos permissions, screen-never-sleep,
+            localhost secure context for getUserMedia, native share/save sheet bridge for exports,
+            MP4/H.264 recording on iOS, randomize keeps Live on, top-bar transport.
           files: Chromavore-unsigned.ipa
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

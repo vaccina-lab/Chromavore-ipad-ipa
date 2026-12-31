@@ -23,8 +23,8 @@ targets:
       path: Info.plist
       properties:
         CFBundleDisplayName: CHROMAVORE
-        CFBundleShortVersionString: "76.0"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "78.0"
+        CFBundleVersion: "3"
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UIStatusBarStyle: UIStatusBarStyleLightContent
